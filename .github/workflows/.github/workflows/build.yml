@@ -5,7 +5,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15]
+        os: [macos-14, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -23,5 +23,5 @@ jobs:
         run: cmake --build build --config Release --parallel 2
       - uses: actions/upload-artifact@v4
         with:
-          name: FlatLine-${{ runner.os }}-VST3
+          name: FlatLine-${{ matrix.os }}-VST3
           path: flatline/build/FlatLine_artefacts/Release/VST3/
